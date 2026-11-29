@@ -1,7 +1,8 @@
 {
   "name": "messenger-lite-desktop",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
+  "license": "GPL-3.0-or-later",
   "description": "Lightweight Messenger desktop application packaged with tw93/pake (Rust + Tauri + WebView2).",
   "scripts": {
     "build": "node scripts/build.mjs",
