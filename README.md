@@ -1,4 +1,5 @@
 # Messenger Lite Desktop
+<img width="1158" height="816" alt="image" src="https://github.com/user-attachments/assets/748cb242-865c-4d29-bea3-ae46650636b9" />
 
 A lightweight Windows desktop wrapper for [https://www.messenger.com/](https://www.messenger.com/) built with [tw93/pake](https://github.com/tw93/pake) (`pake-cli` v3.21.0, Rust + Tauri + WebView2).
 
