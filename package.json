@@ -1,0 +1,14 @@
+{
+  "name": "messenger-lite-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lightweight Messenger desktop application packaged with tw93/pake (Rust + Tauri + WebView2).",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:json": "node scripts/build.mjs --json",
+    "build:fast": "node scripts/build.mjs --iterative-build"
+  },
+  "devDependencies": {
+    "pake-cli": "^3.21.0"
+  }
+}

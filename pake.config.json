@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/tw93/Pake/main/schema/pake.schema.json",
+  "url": "https://www.messenger.com/",
+  "name": "Messenger Lite",
+  "title": "Messenger Lite",
+  "identifier": "com.messenger.lite.pake",
+  "appVersion": "1.0.0",
+  "icon": "./assets/messenger.png",
+  "width": 1160,
+  "height": 780,
+  "minWidth": 720,
+  "minHeight": 540,
+  "showSystemTray": true,
+  "hideOnClose": true,
+  "passwordAutosave": true,
+  "enableFind": true,
+  "newWindow": true,
+  "keepBinary": true,
+  "windowsToolchain": "gnu",
+  "internalUrlRegex": "^https?:\\/\\/(?:(?:www|auth|m|web)\\.)?messenger\\.com(?::\\d+)?(?:[/?#]|$)|^https?:\\/\\/(?:(?:www|m|web|accountscenter)\\.)?facebook\\.com(?::\\d+)?(?:[/?#]|$)",
+  "inject": [
+    "./inject/messenger.css",
+    "./inject/messenger.js"
+  ]
+}
