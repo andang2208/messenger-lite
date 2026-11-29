@@ -18,6 +18,9 @@ Running the build produces both an installer and a portable binary in the projec
 - **Custom Injections:**
   - [inject/messenger.css](file:///d:/Working/Messenger%20Lite/inject/messenger.css): Slim WebView2 scrollbars and antialiased text rendering
   - [inject/messenger.js](file:///d:/Working/Messenger%20Lite/inject/messenger.js): `Ctrl+K` fallback shortcut to focus the Messenger search input
+- **Windows Low-Memory Optimizations ([scripts/apply-pake-lowmem.mjs](file:///d:/Working/Messenger%20Lite/scripts/apply-pake-lowmem.mjs)):**
+  - Passes `--disable-gpu`, `--js-flags=--optimize-for-size`, `--renderer-process-limit=1`, `--disable-background-networking`, and disables `BackForwardCache`/`Translate`/`MediaRouter` to reduce WebView2 memory footprint
+  - Switches WebView2 to `COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_LOW` via `ICoreWebView2_19::SetMemoryUsageTargetLevel` when minimized or hidden to tray, restoring `NORMAL` when focused/shown
 
 ## Rebuilding
 

@@ -1,6 +1,9 @@
 import { spawnSync } from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
+import { applyPakeLowMemPatch } from './apply-pake-lowmem.mjs';
+
+applyPakeLowMemPatch();
 
 const extraArgs = process.argv.slice(2);
 const env = { ...process.env };
