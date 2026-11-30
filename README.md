@@ -11,17 +11,18 @@ A lightweight Windows desktop wrapper for [https://www.messenger.com/](https://w
 Pre-built Windows x64 binaries are available on the **[Releases](https://github.com/andang2208/messenger-lite/releases)** tab ([Latest Release](https://github.com/andang2208/messenger-lite/releases/latest)):
 
 - **`Messenger.Lite.msi`** — Windows MSI installer
-- **`Messenger-Lite-1.0.1-win-x64-portable.zip`** — Standalone portable bundle (extract and keep `Messenger Lite.exe` and `WebView2Loader.dll` in the same folder)
+- **`Messenger-Lite-1.0.2-win-x64-portable.zip`** — Standalone portable bundle (extract and keep `Messenger Lite.exe` and `WebView2Loader.dll` in the same folder)
 
 ## Features & Configuration ([pake.config.json](./pake.config.json))
 
-- **Window:** `1160x780` default size (`720x540` minimum)
+- **Window:** `1000x760` default size (`320x380` minimum, resizable down to a slim chat strip)
+- **Compact Chat-Only Mode:** Automatically hides the left navigation rail and chat thread list when window width is `<= 680px` so only the active chat box fills the window; use the left-edge `›`/`‹` toggle handle or press `Ctrl+B` at any time to switch between chat-only and the thread list
 - **System Tray:** Enabled (`showSystemTray: true`, `hideOnClose: true` so closing the window minimizes to tray; use `Ctrl+Q` or the tray menu to quit)
 - **Auth & Link Routing:** Keeps `messenger.com` and `facebook.com` login/account flows (`www`, `m`, `web`, `auth`, `accountscenter`) inside the app while opening external links (including `l.messenger.com` / `l.facebook.com` redirects) in your default browser
 - **Convenience:** Native Windows password autosave (`passwordAutosave: true`), `Ctrl+F` find-in-page (`enableFind: true`), popup/auth window support (`newWindow: true`)
 - **Custom Injections:**
   - [inject/messenger.css](./inject/messenger.css): Slim WebView2 scrollbars and antialiased text rendering
-  - [inject/messenger.js](./inject/messenger.js): `Ctrl+K` fallback shortcut to focus the Messenger search input
+  - [inject/messenger.js](./inject/messenger.js): `Ctrl+K` search focus and compact chat-only layout / `Ctrl+B` sidebar toggle
 - **Windows Low-Memory Optimizations ([scripts/apply-pake-lowmem.mjs](./scripts/apply-pake-lowmem.mjs)):**
   - Passes `--disable-gpu`, `--js-flags=--optimize-for-size`, `--renderer-process-limit=1`, `--disable-background-networking`, and disables `BackForwardCache`/`Translate`/`MediaRouter` to reduce WebView2 memory footprint
   - Switches WebView2 to `COREWEBVIEW2_MEMORY_USAGE_TARGET_LEVEL_LOW` via `ICoreWebView2_19::SetMemoryUsageTargetLevel` when minimized or hidden to tray, restoring `NORMAL` when focused/shown

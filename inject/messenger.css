@@ -1,4 +1,4 @@
-/* Messenger Lite desktop polish */
+/* Messenger Lite desktop polish & compact chat-only layout */
 
 html,
 body {
@@ -23,4 +23,86 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(128, 128, 128, 0.55);
+}
+
+/* Compact / chat-only layout support */
+html[data-ml-layout="chat-only"],
+html[data-ml-layout="chat-only"] body,
+html[data-ml-layout="threads-only"],
+html[data-ml-layout="threads-only"] body {
+  min-width: 0 !important;
+  overflow-x: hidden !important;
+}
+
+html[data-ml-layout="chat-only"] [data-ml-sidebar="1"] {
+  display: none !important;
+}
+
+html[data-ml-layout="chat-only"] [data-ml-main-path="1"] {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  flex: 1 1 auto !important;
+}
+
+html[data-ml-layout="chat-only"] [data-ml-main="1"] {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  flex: 1 1 100% !important;
+}
+
+html[data-ml-layout="threads-only"] [data-ml-main="1"] {
+  display: none !important;
+}
+
+html[data-ml-layout="threads-only"] [data-ml-sidebar="1"] {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  flex: 1 1 auto !important;
+}
+
+/* Sleek left-edge toggle handle for showing/hiding the chat thread list */
+#ml-sidebar-toggle {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2147483647;
+  width: 18px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-left: none;
+  border-radius: 0 10px 10px 0;
+  background: rgba(36, 37, 38, 0.72);
+  color: #e4e6eb;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.35;
+  backdrop-filter: blur(8px);
+  transition: opacity 0.15s ease, width 0.15s ease, background 0.15s ease;
+  user-select: none;
+}
+
+#ml-sidebar-toggle:hover,
+#ml-sidebar-toggle:focus-visible {
+  opacity: 0.96;
+  width: 24px;
+  background: rgba(0, 132, 255, 0.88);
+  color: #ffffff;
+  outline: none;
+}
+
+@media (prefers-color-scheme: light) {
+  #ml-sidebar-toggle {
+    background: rgba(240, 242, 245, 0.82);
+    color: #1c1e21;
+    border-color: rgba(0, 0, 0, 0.12);
+  }
 }
